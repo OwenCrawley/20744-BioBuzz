@@ -9,34 +9,33 @@ import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 
 @Config
-
 public class Shooter extends SubsystemBase {
     enum HoodState {
         CLOSED, POLLEN, NECTAR
     }
     public Servo f;
-    private DcMotorEx s;
-//    private DcMotorEx l, r;
+//    private DcMotorEx s;
+    private DcMotorEx l, r;
 
     private double t = 0;
     public static double kS = 0.535, kV = 0.00018, kP = 0.0025;
     public static double far_kS = 0.37, far_kV = 0.00027, far_kP = 0.0065;
     private boolean activated = true;
     public static double close = 1300;
-    public static double far = 1650;
+    public static double far = 1500;
     public static double velocityError = 40;
     public static double rpmOffset = 0;
-    public static double hoodClosed = 0.43, hoodNectar = 0.23, hoodPollen = 0.23;
+    public static double hoodClosed = 0.55, hoodNectar = 0.42, hoodPollen = 0.42;
     private HoodState hoodState = HoodState.CLOSED;
     public boolean isFar = false;
     public double hoodPos = 0.4;
     public Shooter(HardwareMap hardwareMap) {
-//        l = hardwareMap.get(DcMotorEx.class, "lShooter");
-//        r = hardwareMap.get(DcMotorEx.class, "rShooter");
-        s = hardwareMap.get(DcMotorEx.class, "shooter");
-        s.setDirection(DcMotorSimple.Direction.REVERSE);
+        l = hardwareMap.get(DcMotorEx.class, "shooterL");
+        r = hardwareMap.get(DcMotorEx.class, "shooterR");
+//        s = hardwareMap.get(DcMotorEx.class, "shooter");
+//        s.setDirection(DcMotorSimple.Direction.FORWARD);
         f = hardwareMap.get(Servo.class, "hood");
-//        r.setDirection(DcMotorSimple.Direction.REVERSE);
+        r.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public double getTarget() {
@@ -44,13 +43,13 @@ public class Shooter extends SubsystemBase {
     }
 
     public double getVelocity() {
-        return /*-l.getVelocity()*/ s.getVelocity();
+        return -l.getVelocity();/* -s.getVelocity();*/
     }
 
     public void setPower(double p) {
-//        l.setPower(p);
-//        r.setPower(p);
-        s.setPower(p);
+        l.setPower(p);
+        r.setPower(p);
+//        s.setPower(p);
     }
 
     public void off() {

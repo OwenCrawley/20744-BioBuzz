@@ -18,9 +18,13 @@ public class parkTimeBased extends LinearOpMode {
         br = hardwareMap.get(DcMotor.class,"br");
         fl = hardwareMap.get(DcMotor.class,"fl");
         fr = hardwareMap.get(DcMotor.class,"fr");
-
         br.setDirection(DcMotorSimple.Direction.REVERSE);
         fr.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         while (opModeInInit()) {
             if (gamepad1.dpadUpWasPressed()) driveTime += 0.5;
@@ -39,9 +43,9 @@ public class parkTimeBased extends LinearOpMode {
     }
 
     private void drive(double x,double y,double pivot) {
-        bl.setPower(x + pivot - y);
-        br.setPower(x - pivot + y);
-        fl.setPower(x + pivot + y);
-        fr.setPower(x - pivot - y);
+        bl.setPower(-x - pivot + y);
+        br.setPower(-x + pivot - y);
+        fr.setPower(-x + pivot + y);
+        fl.setPower(-x - pivot - y);
     }
 }

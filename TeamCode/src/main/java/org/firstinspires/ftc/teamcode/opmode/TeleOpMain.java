@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.LLSimple;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
 @Config
+@TeleOp
 public class TeleOpMain extends OpMode {
     DcMotor bl,br,fl,fr;
     double x,y,pivot;
@@ -20,13 +21,13 @@ public class TeleOpMain extends OpMode {
     LLSimple ll;
     boolean bWasPressed = false;
 
-    final Alliance a;
+    final Alliance a = Alliance.BLUE;
 
     public static double pivotSpeed = 0.5;
 
-    public TeleOpMain(Alliance alliance) {
-        this.a = alliance;
-    }
+//    public TeleOpMain(Alliance alliance) {
+//        this.a = alliance;
+//    }
 
     @Override
     public void init() {
@@ -59,17 +60,17 @@ public class TeleOpMain extends OpMode {
 
         pivot = gamepad1.right_stick_x * pivotSpeed;
 
-        if (gamepad1.b && ll.hiveUp()) {
-            pivot = ll.AlignHive();      // turns until tx is about 0
-            x = -ll.alignDrive();        // drives until ty is about tyTarget (x is inverted like your stick)
-        }
-
-        if (gamepad1.b && ll.isHoldSet() && ll.hiveUp()) {
-            pivot = ll.holdYawTurn();
-            double[] h = ll.holdPosition();
-            x = -h[0];
-            y = h[1];
-        }
+//        if (gamepad1.b && ll.hiveUp()) {
+//            pivot = ll.AlignHive();      // turns until tx is about 0
+//            x = -ll.alignDrive();        // drives until ty is about tyTarget (x is inverted like your stick)
+//        }
+//
+//        if (gamepad1.b && ll.isHoldSet() && ll.hiveUp()) {
+//            pivot = ll.holdYawTurn();
+//            double[] h = ll.holdPosition();
+//            x = -h[0];
+//            y = h[1];
+//        }
 
         bl.setPower(x - pivot + y);
         br.setPower(x + pivot - y);
@@ -125,7 +126,9 @@ public class TeleOpMain extends OpMode {
         telemetry.addData("Turn out", ll.AlignHive());
         telemetry.addData("Drive out", ll.alignDrive());
 
-
+        telemetry.addLine();
+        telemetry.addData("Shooter RPM", r.s.getVelocity());
+        telemetry.addData("Shooter Target", r.s.getTarget());
 
 
         telemetry.update();
