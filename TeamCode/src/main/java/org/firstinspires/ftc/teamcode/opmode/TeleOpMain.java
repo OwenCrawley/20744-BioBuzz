@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.LLSimple;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
 @Config
-@TeleOp
+//@TeleOp
 public class TeleOpMain extends OpMode {
     DcMotor bl,br,fl,fr;
     double x,y,pivot;
@@ -21,13 +21,13 @@ public class TeleOpMain extends OpMode {
     LLSimple ll;
     boolean bWasPressed = false;
 
-    final Alliance a = Alliance.BLUE;
+    final Alliance a;
 
     public static double pivotSpeed = 0.5;
 
-//    public TeleOpMain(Alliance alliance) {
-//        this.a = alliance;
-//    }
+    public TeleOpMain(Alliance alliance) {
+        this.a = alliance;
+    }
 
     @Override
     public void init() {
@@ -109,8 +109,8 @@ public class TeleOpMain extends OpMode {
 //        }
 
         telemetry.addData("B Pressed", bWasPressed);
-        telemetry.addData("Drive KP", ll.driveKP);
-        telemetry.addData("Strafe KP", ll.strafeKP);
+//        telemetry.addData("Drive KP", ll.driveKP);
+//        telemetry.addData("Strafe KP", ll.strafeKP);
         if (ll.l.getLatestResult() != null)
         {
             telemetry.addData("tx", ll.l.getLatestResult().getTx());
@@ -119,7 +119,7 @@ public class TeleOpMain extends OpMode {
             }
 
 
-        double[] hh = ll.holdPosition();
+//        double[] hh = ll.holdPosition();
         telemetry.addData("B pressed", gamepad1.b);
         telemetry.addData("Hive tag seen", ll.hiveUp());
         telemetry.addData("Detected ID", ll.detectedID());
