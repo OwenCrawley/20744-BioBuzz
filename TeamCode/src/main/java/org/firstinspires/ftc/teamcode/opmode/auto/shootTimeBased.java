@@ -16,9 +16,9 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 @Config
 @Autonomous
 public class shootTimeBased extends LinearOpMode {
-    public static double driveToShootTime = 1;
+    public static double driveToShootTime = 1.5;
     public static double shootTime = 3;
-    public static double turnToDegree = 25;
+    public static double turnToDegree = 90;
     DcMotor bl,br,fl,fr;
     IMU imu;
 
@@ -26,6 +26,7 @@ public class shootTimeBased extends LinearOpMode {
     Intake i;
 
     ElapsedTime waitTime = new ElapsedTime();
+    String state = "N/A";
 
     @Override
     public void runOpMode() {
@@ -54,8 +55,8 @@ public class shootTimeBased extends LinearOpMode {
         imu.resetYaw();
 
         while (opModeInInit()) {
-            if (gamepad1.dpadUpWasPressed()) shootTime += 0.5;
-            if (gamepad1.dpadDownWasPressed()) shootTime -= 0.5;
+            if (gamepad1.dpadUpWasPressed()) driveToShootTime += 0.5;
+            if (gamepad1.dpadDownWasPressed()) driveToShootTime -= 0.5;
 
             if (gamepad1.dpadRightWasPressed()) shootTime += 0.25;
             if (gamepad1.dpadLeftWasPressed()) shootTime -= 0.25;
@@ -73,19 +74,27 @@ public class shootTimeBased extends LinearOpMode {
         waitForStart();
         s.close();
 
+        state = "Initial Drive";
         driveForTime(0.3,0,0,driveToShootTime);
         while (!s.atTarget()) periodic();
         i.spinIn();
         s.pollen();
+        state = "Shooting";
         waits(shootTime);
         s.closeHood();
+        state = "Drive to Park 1";
+        driveForTime(0.5,0,0,8);
+        state = "Turn to Park";
         turnToDegree(0.4,turnToDegree,4);
-        driveForTime(0.5,0,0,10);
+        state = "Drive to Park 2";
+        driveForTime(0.5,0,0,4);
     }
     private void periodic() {
         s.periodic();
         telemetry.addData("Shooter RPM", s.getVelocity());
         telemetry.addData("Shooter Target", s.getTarget());
+        telemetry.addData("State",state);
+        telemetry.addData("Function Time", waitTime.seconds());
         telemetry.update();
     }
     private void drive(double x,double y,double pivot) {
@@ -101,11 +110,11 @@ public class shootTimeBased extends LinearOpMode {
     }
     private void driveForTime(double x, double y, double pivot, double seconds) {
         drive(x,y,pivot);
-        waitTime.reset();
         waits(seconds);
         drive(0,0,0);
     }
     private void waits(double seconds) {
-        while (waitTime.seconds() < seconds || !isStopRequested()) periodic();
+        waitTime.reset();
+        while (waitTime.seconds() < seconds && opModeIsActive()) periodic();
     }
 }
