@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
-@Disabled
+//@Disabled
 @TeleOp
 public class TeleOpBlue extends TeleOpMain{
 
