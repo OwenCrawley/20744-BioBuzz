@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmode;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -14,6 +16,7 @@ import org.firstinspires.ftc.teamcode.subsystems.LLSimple;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
 @Config
+//@Configurable
 //@TeleOp
 public class TeleOpMain extends OpMode {
     DcMotor bl,br,fl,fr;
@@ -34,6 +37,7 @@ public class TeleOpMain extends OpMode {
 
     @Override
     public void init() {
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         r = new Robot(hardwareMap, a);
         ll = new LLSimple(hardwareMap, a);
         bl = hardwareMap.get(DcMotor.class,"bl");

@@ -10,6 +10,7 @@ import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 
 @Config
+//@Configurable
 public class Turret {
     public static double pid_switch = 200, zero_switch = 50;
     public static double error = 0, power = 0, manualPower = 0;
