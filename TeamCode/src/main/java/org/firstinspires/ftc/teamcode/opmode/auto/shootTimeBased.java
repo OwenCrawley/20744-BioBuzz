@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 @Config
 @Autonomous
 public class shootTimeBased extends LinearOpMode {
-    public static double driveToShootTime = 1.5;
+    public static double driveToShootTime = 1.125;
     public static double shootTime = 3;
     public static double turnToDegree = 90;
     DcMotor bl,br,fl,fr;
@@ -82,12 +82,18 @@ public class shootTimeBased extends LinearOpMode {
         state = "Shooting";
         waits(shootTime);
         s.closeHood();
+        i.spinIdle();
+        turnToDegree(0.15,0,1);
         state = "Drive to Park 1";
-        driveForTime(0.5,0,0,8);
+        driveForTime(0.4,0,0,2.25);
+        turnToDegree(0.15,0,1);
+        driveForTime(0.4,0,0,2.5);
         state = "Turn to Park";
-        turnToDegree(0.4,turnToDegree,4);
+        turnToDegree(0.2,turnToDegree,1.5);
         state = "Drive to Park 2";
-        driveForTime(0.5,0,0,4);
+        driveForTime(0.5,0,0,3.5);
+        state = "Back Off Wall";
+        driveForTime(-0.25,0,0,0.25);
     }
     private void periodic() {
         s.periodic();
@@ -104,9 +110,13 @@ public class shootTimeBased extends LinearOpMode {
         fl.setPower(-x - pivot - y);
     }
     private void turnToDegree(double speed, double degree, double error) {
+        speed *= -Math.signum(angleDifference(imu.getRobotYawPitchRollAngles().getYaw(), degree));
         drive(0,0,speed);
-        while (Math.abs(imu.getRobotYawPitchRollAngles().getYaw() - degree) <= error ) periodic();
+        while (Math.abs(imu.getRobotYawPitchRollAngles().getYaw() - degree) > error && opModeIsActive()) periodic();
         drive(0,0,0);
+    }
+    private double angleDifference ( double current, double target) {
+        return ((target - current + 540) % 360) - 180;
     }
     private void driveForTime(double x, double y, double pivot, double seconds) {
         drive(x,y,pivot);

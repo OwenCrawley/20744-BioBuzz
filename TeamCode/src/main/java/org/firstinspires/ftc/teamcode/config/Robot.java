@@ -53,18 +53,18 @@ public class Robot {
 //            hub.clearBulkCache();
 //        }
 
-//        f.update();
+        f.update();
 //        t.periodic();
         s.periodic();
     }
 
-//    public void stop() {
-//        endPose = f.pose();
-//    }
+    public void stop() {
+        endPose = f.pose();
+    }
 
-//    public void saveEnd() {
-//        endPose = f.pose();
-//    }
+    public void saveEnd() {
+        endPose = f.pose();
+    }
 
 
     public void setShootTarget() {
