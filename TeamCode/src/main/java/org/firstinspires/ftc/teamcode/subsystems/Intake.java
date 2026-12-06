@@ -36,6 +36,9 @@ public class Intake {
     public void spinIn() {
         set(in);
     }
+    public void spinInSlow() {
+        set(in*0.75);
+    }
 
     public void spinOut() {
         set(out);

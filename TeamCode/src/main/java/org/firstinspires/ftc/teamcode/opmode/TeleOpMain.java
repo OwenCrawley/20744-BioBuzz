@@ -94,8 +94,9 @@ public class TeleOpMain extends OpMode {
         if (gamepad1.a) r.s.pollen();
 //        else if (gamepad1.b) r.s.nectar();
         else r.s.closeHood();
-
-        if (gamepad1.right_bumper || gamepad1.a )
+        if (gamepad1.a)
+            r.i.spinInSlow();
+        else if (gamepad1.right_bumper)
             r.i.spinIn();
         else if (gamepad1.left_bumper)
             r.i.spinOut();

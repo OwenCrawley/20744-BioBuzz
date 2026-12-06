@@ -77,7 +77,7 @@ public class shootTimeBased extends LinearOpMode {
         state = "Initial Drive";
         driveForTime(0.3,0,0,driveToShootTime);
         while (!s.atTarget()) periodic();
-        i.spinIn();
+        i.spinInSlow();
         s.pollen();
         state = "Shooting";
         waits(shootTime);
