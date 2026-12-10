@@ -21,6 +21,13 @@ public class FieldPoses {
     public static Pose redShootControl = new Pose(TS*-.5, TS, 2*R);
     public static Pose redShootLeft = new Pose(TS*-.5, TS*1.75,-R);
 
+    public static Pose redPreGarden = new Pose(TS*-3, TS*-3+BOT_WIDTH/2, 2*R);
+    public static Pose redIntakeGarden = new Pose(TS*-3+BOT_LENGTH/2,TS*-3+BOT_WIDTH/2, 2*R);
+
+    public static Pose waitSecondShootStart = new Pose(TS*-.5, TS*3-BOT_LENGTH/2,-R);
+
+    public static Pose partnerBallIntake =  new Pose(0,TS*3-BOT_LENGTH/2, -R);
+
 
 
     public static Pose mirror(Pose pose) {
