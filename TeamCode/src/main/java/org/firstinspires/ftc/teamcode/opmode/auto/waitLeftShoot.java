@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmode.auto;
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -97,9 +98,9 @@ public class waitLeftShoot extends LinearOpMode {
             .setStart(() -> r.i.spinIn())
             .setDone(() -> false)
             .setEnd(interupter -> r.i.spinIdle());
-    private Command shootWait = Command.build()
-            .setStart(() -> timeDelay.reset())
-            .setDone(() -> timeDelay.seconds() >= timeInput);
+//    private Command shootWait = Command.build()
+//            .setStart(() -> timeDelay.reset())
+//            .setDone(() -> timeDelay.seconds() >= timeInput);
 
 
     @Override
@@ -148,9 +149,10 @@ public class waitLeftShoot extends LinearOpMode {
         waitForStart();
         schedule (
                 sequential (
-                        shootWait,
+//                        shootWait,
                         follow(r.f, shootPreLoad()),
                         shoot,
+                        waitMs(timeInput * 1000),
                         follow(r.f, parkLeftToggle ? preParkLeft() : preParkRight())
                 )
         );

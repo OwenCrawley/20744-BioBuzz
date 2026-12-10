@@ -3,7 +3,12 @@ package org.firstinspires.ftc.teamcode.config;
 //import static org.firstinspires.ftc.teamcode.config.ApolloConstants.KDOWN;
 //import static org.firstinspires.ftc.teamcode.config.ApolloConstants.KUP;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.commands.Commands.waitUntil;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.hardware.lynx.LynxModule;
@@ -11,7 +16,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
-import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
@@ -26,9 +30,9 @@ public class Robot {
     private final Timer loop = new Timer();
 
     public static Pose endPose;
-//    public static Pose defaultPose = new Pose(8+24,6.25+24,0);
     public static Pose defaultPose = new Pose(0,0,0);
-    public static Pose shootTarget = new Pose(6, 144-6, 0);
+    public static Pose shootTarget = new Pose(0, 0, 0);
+    public static double shootTimeAuto = 3;
 
     public Robot(HardwareMap h, Alliance a) {
         this.a = a;
@@ -44,6 +48,8 @@ public class Robot {
 
         loop.reset();
 //        setShootTarget();
+        buildCommands();
+
     }
 
     public void periodic() {
@@ -78,4 +84,14 @@ public class Robot {
         return shootTarget;
     }
 
+    public Command shooterAtTarget, shoot;
+    public void buildCommands() {
+        shooterAtTarget = waitUntil(() -> s.atTarget());
+        shoot = sequential(
+                shooterAtTarget,
+                Command.build().setStart(() -> {i.spinIn(); s.pollen();}),
+                waitMs(shootTimeAuto*1000),
+                Command.build().setStart(() -> {s.closeHood(); i.spinIdle();})
+        );
+    }
 }

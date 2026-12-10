@@ -3,13 +3,12 @@ package org.firstinspires.ftc.teamcode.opmode.tests;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.Utility;
 
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 @Utility
-public class JustShooterPID extends LinearOpMode {
+public class ShooterTest extends LinearOpMode {
     FtcDashboard dashboard = FtcDashboard.getInstance();
     Shooter shooter;
 

@@ -7,6 +7,7 @@ import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 
 import static org.firstinspires.ftc.teamcode.config.FieldPoses.redParkControl;
 import static org.firstinspires.ftc.teamcode.config.FieldPoses.redParkLeft;
@@ -70,7 +71,7 @@ public class PreLoadRight extends LinearOpMode {
         return curve(shootLeft, parkControl, parkRight).linear(shootRight, parkRight);
     }
     private Command shooterSpinUp = waitUntil(() -> r.s.atTarget());
-    private Command shoot = Command.build()
+    private Command shoot = shooterSpinUp.then(Command.build()
             .setStart(() -> {
                 r.i.spinIn();
                 r.s.pollen();
@@ -80,7 +81,7 @@ public class PreLoadRight extends LinearOpMode {
             .setEnd(endCondition -> {
                 r.s.closeHood();
                 r.i.spinIdle();
-            });
+            }));
 
     @Override
     public void runOpMode() {
@@ -114,7 +115,7 @@ public class PreLoadRight extends LinearOpMode {
         schedule (
                 sequential (
                     follow(r.f, shootPreLoad()),
-                    /*shooterSpinUp,*/ shoot,
+                    hold(r.f), r.shoot,
                     follow(r.f, preLeftShoot()),
                     follow(r.f, parkLeftToggle ? preParkLeft() : preParkRight())
                 )
