@@ -13,13 +13,13 @@ public class FieldPoses {
     public static Pose rightHiveRed = new Pose(hiveRed.x(), TS*-0.6);
     public static Pose leftHiveRed = new Pose(hiveRed.x(), TS*0.6);
 
-    public static Pose redParkRight = new Pose(TS*-3+BOT_LENGTH/2,TS*1,0);
+    public static Pose redParkRight = new Pose(TS*-2.5,TS*1,0);
     public static Pose redParkControl = new Pose(TS*-1.5+BOT_LENGTH/2, TS, R/-2);
-    public static Pose redParkLeft = new Pose(TS*-3+BOT_LENGTH/2,TS*2,0);
+    public static Pose redParkLeft = new Pose(TS*-2.5,TS*2,0);
 
     public static Pose redShootRight = new Pose(TS*-.5, TS*-2,R);
     public static Pose redShootControl = new Pose(TS*-.5, TS, 2*R);
-    public static Pose redShootLeft = new Pose(TS*-.5, TS*2,-R);
+    public static Pose redShootLeft = new Pose(TS*-.5, TS*1.75,-R);
 
 
 

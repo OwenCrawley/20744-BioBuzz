@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.util.Alliance;
 //@Configurable
 //@TeleOp
 public class TeleOpMain extends OpMode {
-    DcMotor bl,br,fl,fr;
+//    DcMotor bl,br,fl,fr;
     double x,y,pivot;
     Robot r;
     LLSimple ll;
@@ -40,17 +40,17 @@ public class TeleOpMain extends OpMode {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         r = new Robot(hardwareMap, a);
         ll = new LLSimple(hardwareMap, a);
-        bl = hardwareMap.get(DcMotor.class,"bl");
-        br = hardwareMap.get(DcMotor.class,"br");
-        fl = hardwareMap.get(DcMotor.class,"fl");
-        fr = hardwareMap.get(DcMotor.class,"fr");
-        br.setDirection(DcMotorSimple.Direction.REVERSE);
-        fr.setDirection(DcMotorSimple.Direction.REVERSE);
-
-        br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        bl = hardwareMap.get(DcMotor.class,"bl");
+//        br = hardwareMap.get(DcMotor.class,"br");
+//        fl = hardwareMap.get(DcMotor.class,"fl");
+//        fr = hardwareMap.get(DcMotor.class,"fr");
+//        br.setDirection(DcMotorSimple.Direction.REVERSE);
+//        fr.setDirection(DcMotorSimple.Direction.REVERSE);
+//
+//        br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
     }
 
@@ -62,10 +62,10 @@ public class TeleOpMain extends OpMode {
 
     @Override
     public void loop() {
-        x = gamepad1.left_stick_y;
-        y = gamepad1.left_stick_x;
+        x = -gamepad1.left_stick_y;
+        y = -gamepad1.left_stick_x;
 
-        pivot = gamepad1.right_stick_x * pivotSpeed;
+        pivot = -gamepad1.right_stick_x * pivotSpeed;
 
         if (gamepad1.b && ll.hiveUp()) {
             ll.switchToAlign();
@@ -75,16 +75,15 @@ public class TeleOpMain extends OpMode {
             pivot = lastPivot + Range.clip(targetPivot - lastPivot, -slew, slew);
             x = lastX + Range.clip(targetX - lastX, -slew, slew);
 
-
-
         }
         lastPivot = pivot;
         lastX = x;
 
-        bl.setPower(x - pivot + y);
-        br.setPower(x + pivot - y);
-        fr.setPower(x + pivot + y);
-        fl.setPower(x - pivot - y);
+//        bl.setPower(x - pivot + y);
+//        br.setPower(x + pivot - y);
+//        fr.setPower(x + pivot + y);
+//        fl.setPower(x - pivot - y);
+        r.f.manual( x, y, pivot );
 //        r.f.manual(ManualDrive.fieldCentric(
 //                gamepad1.left_stick_y,
 //                gamepad1.left_stick_x,
