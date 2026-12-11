@@ -26,7 +26,8 @@ public class FieldPoses {
 
     public static Pose waitSecondShootStart = new Pose(TS*-.5, TS*3-BOT_LENGTH/2,-R);
 
-    public static Pose partnerBallIntake =  new Pose(0,TS*3-BOT_LENGTH/2, -R);
+    public static Pose prePartnerBallIntakeRed =  new Pose(TS*-.5,TS*1.75, R);
+    public static Pose partnerBallIntakeRed =  new Pose(0,TS*3-BOT_LENGTH/2, R);
 
 
 
